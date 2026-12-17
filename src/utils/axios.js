@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // Configure axios defaults
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '/api' : 'http://localhost:5000/api');
 
 axios.defaults.baseURL = API_BASE_URL;
 
@@ -38,6 +38,7 @@ axios.interceptors.response.use(
     return response;
   },
   (error) => {
+    if (axios.isCancel(error)) return Promise.reject(error);
     const endpoint = error.config?.url?.replace(/^.*\/api/, '/api') || 'unknown';
     const status = error.response?.status || 'Network Error';
     const errorData = error.response?.data;
