@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import MarketHeader from './MarketHeader';
+import { useNavigate, useLocation } from 'react-router-dom';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import ChatBot from './ChatBot.jsx';
@@ -11,6 +12,7 @@ const Layout = ({ children }) => {
   const { showMailToast } = useToast();
   const { sessionExpired, clearSessionExpired } = useUser();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const lastCountRef = useRef(0);
   const isFirstCheck = useRef(true);
 
@@ -116,7 +118,7 @@ const Layout = ({ children }) => {
           </div>
         </div>
       )}
-      <Header />
+      {pathname === '/' ? <MarketHeader /> : <Header />}
       <main className="main-content">
         {children}
       </main>

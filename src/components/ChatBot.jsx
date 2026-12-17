@@ -1324,6 +1324,8 @@ I know everything about this website and can guide you around!`);
       )}
 
       <ChatButton
+        aria-label="Open shopping assistant"
+        className="shop-assistant"
         onMouseDown={handleMouseDown}
         onTouchStart={handleTouchStart}
         style={{

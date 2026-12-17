@@ -1,13 +1,13 @@
 # ExpressBasket
 
-Art direction: A neighborhood grocer’s shopfront.
+The storefront opens with a crate of groceries and a search field. Search focus brings the produce closer. Each food photo links to a store query. The compact menu includes login and profile access.
 
-A neighborhood grocer’s shopfront. Black-green headline type and an orange-red search action sit against grocery-paper cream. The hero uses an editorial illustration generated for ExpressBasket, not an image of catalog inventory. Actual products and departments come from the current store API.
+## Assets
 
-| Commitment | Browser check | State |
-| --- | --- | --- |
-| Search routes to the store | Submit a grocery query and check the URL and results | Verified |
-| Catalog can recover | Exercise network failure, retry, and empty catalog | Verified |
-| Responsive shopfront | Verify the hero, navigation, and genuine product cards on desktop and mobile | Verified |
+Generated grocery photography in public/showcase includes crate.webp, berries.webp, bread.webp, milk.webp and greens.webp. Bricolage Grotesque is served locally with its license.
 
-Desktop and 390 px mobile layouts were captured in Chrome. Grocery search, sample catalog and catalog retry passed in Chrome. The repository includes a [desktop capture](./docs/portfolio-preview.webp).
+## Verification
+
+Search and the catalog retry action used a fixture catalog in Chrome. The production build still flags a large shared JavaScript bundle.
+
+The [desktop preview](./docs/portfolio-preview.webp) and the 390 px mobile layout were captured with reduced motion. Chrome checks also covered the normal animation settings and narrow layouts down to 320 px.

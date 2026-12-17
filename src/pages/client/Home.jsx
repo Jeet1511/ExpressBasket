@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowDownRight, ArrowUpRight, Search } from 'lucide-react';
+import { ArrowUpRight, Search } from 'lucide-react';
 import axios from '../../utils/axios';
 import ProductCard from '../../components/ProductCard.jsx';
 import { useSocket } from '../../context/SocketContext';
@@ -16,22 +16,40 @@ function catalogResult(result) {
 
 function CatalogSection({ id, title, records, onRetry, renderItems, empty }) {
   return (
-    <section className="basket-catalog-section" aria-busy={records.status === 'loading'} aria-labelledby={id}>
+    <section
+      className="basket-catalog-section"
+      aria-busy={records.status === 'loading'}
+      aria-labelledby={id}
+    >
       <div className="basket-catalog-heading">
         <h2 id={id}>{title}</h2>
-        <Link to="/store">Open catalog <ArrowUpRight size={17} aria-hidden="true" /></Link>
+        <Link to="/store">
+          Open catalog <ArrowUpRight size={17} aria-hidden="true" />
+        </Link>
       </div>
-      {records.status === 'loading' && <p role="status">Loading {title.toLowerCase()}…</p>}
+      {records.status === 'loading' && (
+        <p role="status">Loading {title.toLowerCase()}…</p>
+      )}
       {records.status === 'error' && (
         <div className="basket-catalog-message">
           <p role="status">We couldn’t load {title.toLowerCase()}.</p>
-          <button type="button" onClick={onRetry}>Try again</button>
+          <button type="button" onClick={onRetry}>
+            Try again
+          </button>
         </div>
       )}
-      {records.status === 'ready' && (records.items.length ? renderItems(records.items) : <p>{empty}</p>)}
+      {records.status === 'ready' &&
+        (records.items.length ? renderItems(records.items) : <p>{empty}</p>)}
     </section>
   );
 }
+
+const shelves = [
+  ['Strawberries', 'Strawberry', 'berries'],
+  ['Bakery', 'Bread', 'bread'],
+  ['Dairy', 'Milk', 'milk'],
+  ['Greens', 'Broccoli', 'greens'],
+];
 
 export default function Home() {
   const navigate = useNavigate();
@@ -69,7 +87,7 @@ export default function Home() {
   function retry() {
     if (featured.status === 'error') setFeatured(initialCatalog);
     if (categories.status === 'error') setCategories(initialCatalog);
-    setReload(count => count + 1);
+    setReload((count) => count + 1);
   }
 
   function submitSearch(event) {
@@ -79,31 +97,95 @@ export default function Home() {
   }
 
   return (
-    <div className="basket-home">
+    <div id="market-home" className="basket-home">
       <section className="basket-opening" aria-labelledby="basket-main-heading">
+        <img
+          fetchPriority="high"
+          alt="Market crate with leafy greens, tomatoes, fruit and bread"
+          src="/showcase/crate.webp"
+        />
         <div className="basket-opening-copy">
-          <p className="basket-kicker">ExpressBasket · Online grocery store</p>
-          <h1 id="basket-main-heading">Groceries for tonight.</h1>
-          <p className="basket-lead">Browse the catalog, build a basket, and follow your order as it moves from store to doorstep.</p>
+          <h1 id="basket-main-heading">
+            Fresh picks.
+            <br />
+            Full basket.
+          </h1>
           <form className="basket-search" onSubmit={submitSearch} role="search">
-            <label className="basket-sr-only" htmlFor="basket-search">Search groceries</label>
-            <input id="basket-search" type="search" placeholder="Search the catalog" value={search} onChange={event => setSearch(event.target.value)} required />
-            <button type="submit" aria-label="Search groceries"><Search size={20} aria-hidden="true" /></button>
+            <Search size={21} aria-hidden="true" />
+            <input
+              aria-label="Search groceries"
+              type="search"
+              placeholder="Find groceries"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              required
+            />
+            <button type="submit">Search</button>
           </form>
-          <Link className="basket-shop-link" to="/store">Browse the store <ArrowDownRight size={19} aria-hidden="true" /></Link>
+          <Link to="/store" className="basket-shop-link">
+            Shop all groceries <ArrowUpRight size={18} />
+          </Link>
         </div>
-        <img className="basket-hero-photo" src="/showcase/market-basket.webp" width="1200" height="900" alt="A cotton market bag of tomatoes, lemons, greens, and bread" fetchPriority="high" />
       </section>
-
-      <CatalogSection id="basket-departments" title="Departments" records={categories} onRetry={retry}
+      <section className="ingredient" aria-labelledby="quick-picks">
+        <div className="basket-catalog-heading">
+          <h2 id="quick-picks">Quick searches</h2>
+          <Link to="/categories">
+            All categories <ArrowUpRight size={17} />
+          </Link>
+        </div>
+        <div className="shelf">
+          {shelves.map(([label, query, photo]) => (
+            <Link
+              key={photo}
+              to={'/store?search=' + encodeURIComponent(query)}
+              aria-label={'Search for ' + query}
+            >
+              <img src={'/showcase/' + photo + '.webp'} alt="" />
+              <span>
+                {label}
+                <ArrowUpRight size={18} />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <CatalogSection
+        id="basket-departments"
+        title="Departments"
+        records={categories}
+        onRetry={retry}
         empty="No departments are listed yet."
-        renderItems={items => <ul className="basket-departments">{items.map(category => (
-          <li key={category._id}><Link to={`/store?category=${encodeURIComponent(category._id)}`}>{category.name}<ArrowUpRight size={18} aria-hidden="true" /></Link></li>
-        ))}</ul>} />
+        renderItems={(items) => (
+          <ul className="basket-departments">
+            {items.map((category) => (
+              <li key={category._id}>
+                <Link
+                  to={`/store?category=${encodeURIComponent(category._id)}`}
+                >
+                  {category.name}
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      />
 
-      <CatalogSection id="basket-featured" title="Featured groceries" records={featured} onRetry={retry}
+      <CatalogSection
+        id="basket-featured"
+        title="Featured groceries"
+        records={featured}
+        onRetry={retry}
         empty="There are no featured groceries right now."
-        renderItems={items => <div className="basket-products">{items.map(product => <ProductCard key={product._id} product={product} />)}</div>} />
+        renderItems={(items) => (
+          <div className="basket-products">
+            {items.map((product) => (
+              <ProductCard key={product._id} product={product} />
+            ))}
+          </div>
+        )}
+      />
     </div>
   );
 }
