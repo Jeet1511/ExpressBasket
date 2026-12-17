@@ -1,13 +1,21 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useCart } from '../context/CartContext.jsx';
 import { useTheme } from '../context/ThemeContext.jsx';
 import { useUser } from '../context/UserContext.jsx';
-import { Gamepad2, Sun, Moon, Gift } from 'lucide-react';
+import { Gamepad2, Sun, Moon, Gift, Menu, X, LayoutGrid, ShoppingBag, ShoppingCart, UserRound, LogIn } from 'lucide-react';
 import './Header.css';
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuButton = useRef(null);
+
+  function closeMenuOnEscape(event) {
+    if (event.key === 'Escape' && mobileMenuOpen) {
+      setMobileMenuOpen(false);
+      menuButton.current?.focus();
+    }
+  }
   const [themeAnimation, setThemeAnimation] = useState(null); // 'to-dark' or 'to-light'
   const { getCartCount } = useCart();
   const { theme, toggleTheme } = useTheme();
@@ -124,13 +132,13 @@ const Header = () => {
         </div>
       )}
 
-      <header className="header">
-        <div className="container">
-          <div className="header-content">
+      <header id="storefront-header" className="header" onKeyDown={closeMenuOnEscape}>
+        <div className="storefront-header-shell">
+          <div className="storefront-header-row">
             {/* Logo with Animated Rocket */}
-            <div className="logo">
+            <div className="storefront-brand">
               <Link to="/">
-                <span className="rocket-logo">
+                <span className="rocket-logo" aria-hidden="true">
                   <svg
                     className="rocket-icon"
                     width="32"
@@ -154,39 +162,41 @@ const Header = () => {
             </div>
 
             {/* Desktop Navigation */}
-            <nav className="desktop-nav">
+            <nav className="desktop-nav" aria-label="Primary">
               <NavLink to="/" end className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
-                <i className="expDel_home"></i> Home
+                Home
               </NavLink>
               <NavLink to="/categories" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
-                <i className="expDel_list"></i> Categories
+                Categories
               </NavLink>
               <NavLink to="/store" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
-                <i className="expDel_store"></i> Store
+                Store
               </NavLink>
               <NavLink to="/cart" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
-                <i className="expDel_shopping_cart"></i> Cart
+                Cart
                 {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
               </NavLink>
               <NavLink to="/gamification" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
-                <Gamepad2 size={18} style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '4px' }} /> Rewards
+                <Gamepad2 size={18} aria-hidden="true" /> Rewards
               </NavLink>
               <NavLink to="/profile" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
-                <i className="expDel_user"></i> Profile
+                Profile
               </NavLink>
               {!user && (
                 <NavLink to="/login" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
-                  <i className="expDel_sign_in"></i> Login
+                  Login
                 </NavLink>
               )}
             </nav>
 
             {/* Premium Orbital Theme Toggle */}
             <button
+              type="button"
               className={`orbital-theme-toggle ${isDark ? 'night' : 'day'}`}
               onClick={handleThemeToggle}
               title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-              aria-label="Toggle theme"
+              aria-label="Dark mode"
+              aria-pressed={isDark}
             >
               <div className="orbital-track">
                 <div className="orbital-glow"></div>
@@ -199,15 +209,19 @@ const Header = () => {
 
             {/* Mobile Menu Button */}
             <button
+              type="button"
               className="mobile-menu-btn"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              ref={menuButton}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="storefront-mobile-nav"
+              onClick={() => setMobileMenuOpen(open => !open)}
             >
-              <i className={`expDel ${mobileMenuOpen ? 'times' : 'bars'}`}></i>
+              {mobileMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
               <span className="menu-text">Menu</span>
             </button>
 
             {/* Mobile Navigation */}
-            <div className={`mobile-nav ${mobileMenuOpen ? 'open' : ''}`}>
+            <nav id="storefront-mobile-nav" aria-label="Primary" className={`mobile-nav ${mobileMenuOpen ? 'open' : ''}`}>
               <NavLink to="/" end onClick={() => setMobileMenuOpen(false)}>
                 <svg className="mobile-rocket" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
@@ -216,32 +230,32 @@ const Header = () => {
                 Home
               </NavLink>
               <NavLink to="/categories" onClick={() => setMobileMenuOpen(false)}>
-                <i className="expDel_list"></i> Categories
+                <LayoutGrid size={18} aria-hidden="true" /> Categories
               </NavLink>
               <NavLink to="/store" onClick={() => setMobileMenuOpen(false)}>
-                <i className="expDel_store"></i> Store
+                <ShoppingBag size={18} aria-hidden="true" /> Store
               </NavLink>
               <NavLink to="/cart" onClick={() => setMobileMenuOpen(false)}>
-                <i className="expDel_shopping_cart"></i> Cart {cartCount > 0 && `(${cartCount})`}
+                <ShoppingCart size={18} aria-hidden="true" /> Cart {cartCount > 0 && `(${cartCount})`}
               </NavLink>
               <NavLink to="/gamification" onClick={() => setMobileMenuOpen(false)}>
-                <Gamepad2 size={18} style={{ display: 'inline-block', verticalAlign: 'middle', marginRight: '6px' }} /> Rewards
+                <Gamepad2 size={18} aria-hidden="true" /> Rewards
               </NavLink>
               <NavLink to="/profile" onClick={() => setMobileMenuOpen(false)}>
-                <i className="expDel_user"></i> Profile
+                <UserRound size={18} aria-hidden="true" /> Profile
               </NavLink>
               {!user && (
                 <NavLink to="/login" onClick={() => setMobileMenuOpen(false)}>
-                  <i className="expDel_sign_in"></i> Login
+                  <LogIn size={18} aria-hidden="true" /> Login
                 </NavLink>
               )}
-            </div>
+            </nav>
           </div>
         </div>
       </header>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="mobile-bottom-nav">
+      <nav className="mobile-bottom-nav" aria-label="Quick shopping links">
         <NavLink to="/" end className={({ isActive }) => isActive ? 'bottom-nav-item active' : 'bottom-nav-item'}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>

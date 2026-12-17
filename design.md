@@ -1,6 +1,6 @@
 # ExpressBasket
 
-The storefront opens with a crate of groceries and a search field. Search focus brings the produce closer. Each food photo links to a store query. The compact menu includes login and profile access.
+The storefront opens with a crate of groceries and a search field. Search focus brings the produce closer. Each food photo links to a store query. The shared navigation uses the original rocket, Express Basket wordmark and orbital theme switch. Desktop links use consistent spacing and stay on one line. At 980 px and below, the original dropdown keeps login and profile links within reach. Phones retain the bottom navigation.
 
 ## Assets
 

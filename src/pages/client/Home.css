@@ -10,7 +10,6 @@
   max-width: none;
   width: 100%;
 }
-.market-nav,
 .basket-home {
   font-family: Market, Arial, sans-serif;
   --leaf: #064932;
@@ -19,23 +18,13 @@
   background: var(--surface);
   color: var(--text);
 }
-[data-theme='dark'] :is(.market-nav, .basket-home) {
+[data-theme='dark'] .basket-home {
   --surface: #13251e;
   --text: #fffefa;
 }
-.market-nav {
-  position: relative;
-  z-index: 10;
-}
-.market-bar,
 .basket-home {
   padding-inline: max(4vw, calc((100vw - 1400px) / 2));
 }
-.market-bar,
-.market-bar a,
-.market-bar button,
-.market-tools,
-.market-bar nav,
 .basket-home .basket-shop-link,
 .basket-catalog-heading,
 .basket-catalog-heading a,
@@ -45,47 +34,16 @@
   display: flex;
   align-items: center;
 }
-.market-bar {
-  height: 86px;
-  justify-content: space-between;
-  gap: 20px;
-}
-.market-bar a,
-.market-bar button,
 .basket-home a:not(.product-card a) {
   color: inherit;
   text-decoration: none;
   gap: 7px;
   font-weight: 600;
 }
-.market-bar button {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 7px;
-}
-.market-bar .grocer {
-  font-size: clamp(20px, 2vw, 29px);
-  letter-spacing: -0.055em;
-  font-weight: 800;
-  white-space: nowrap;
-}
-.market-tools {
-  gap: 16px;
-}
-.market-tools svg {
-  width: 19px;
-  height: 19px;
-}
-.market-bar nav {
-  gap: 2vw;
-}
-.market-bar nav a:hover,
 .basket-shop-link:hover {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
-.market-bar .market-cart,
 .basket-search button,
 .basket-catalog-message button {
   background: var(--leaf);
@@ -97,9 +55,6 @@
   font:
     600 16px Market,
     sans-serif;
-}
-.market-bar .market-menu {
-  display: none;
 }
 .basket-home {
   padding-bottom: 5rem;
@@ -262,28 +217,6 @@
   }
 }
 @media (max-width: 960px) {
-  .market-bar .market-menu {
-    display: flex;
-  }
-  .market-bar nav {
-    display: none;
-  }
-  .market-bar nav.expanded {
-    display: grid;
-    position: absolute;
-    inset: 100% 4% auto;
-    background: var(--surface);
-    padding: 22px;
-    gap: 18px;
-    border-radius: 18px;
-    box-shadow: 0 12px 40px #10241022;
-  }
-  .market-tools {
-    gap: 8px;
-  }
-  .market-tools a span {
-    display: none;
-  }
   .basket-opening-copy {
     width: 56%;
   }
@@ -297,19 +230,6 @@
   }
 }
 @media (max-width: 670px) {
-  .market-bar {
-    height: 68px;
-    gap: 4px;
-  }
-  .market-tools {
-    gap: 3px;
-  }
-  .market-bar .market-cart {
-    padding: 9px 12px;
-  }
-  .market-tools a[aria-label='Login'] {
-    display: none;
-  }
   .basket-opening {
     border-radius: 24px;
     display: flex;
@@ -357,35 +277,13 @@
   }
 }
 @media (max-width: 365px) {
-  .market-tools button:first-child {
-    padding: 3px;
-  }
-  .market-bar .market-cart {
-    padding: 8px;
-  }
   .shelf span {
     font-size: 12px;
     gap: 2px;
   }
-  .market-bar .grocer {
-    font-size: 18px;
-  }
 }
 
-.market-bar .mobile-login {
-  display: none;
-}
-@media (max-width: 670px) {
-  .market-bar .mobile-login {
-    display: flex;
-  }
-}
 
-#market-header .market-cart,
-#market-header .market-cart :is(span, svg) {
-  color: white !important;
-}
-#market-header .market-bar a:not(.market-cart),
 #market-home .basket-opening :is(h1, a),
 #market-home .basket-catalog-heading :is(h2, a) {
   color: inherit !important;
